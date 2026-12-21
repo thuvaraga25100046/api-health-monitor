@@ -101,7 +101,7 @@ HTML_PAGE = """<!DOCTYPE html>
 """
 
 
-def create_app(db_path: Path) -> FastAPI:
+def create_app(db_path: Path = Path("data/monitor.db")) -> FastAPI:
     app = FastAPI(title="API Health Monitor")
 
     @app.get("/", response_class=HTMLResponse)
