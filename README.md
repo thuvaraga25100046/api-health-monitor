@@ -5,7 +5,8 @@ A lightweight Python CLI tool that checks multiple APIs concurrently using `asyn
 ## Features
 - Concurrent HTTP health checks using `httpx.AsyncClient` and `asyncio.gather`
 - Configurable timeout and exponential backoff retries for 5xx/network errors
-- Persistent logging in SQLite with WAL mode
+- Continuous loop via `--interval` and clean `N/A` formatting for failed latency
+- Persistent logging in SQLite (WAL mode) with `--summary` reporting
 - Unit-tested with `pytest` and `httpx.MockTransport`
 
 ## Setup & Run
@@ -13,5 +14,6 @@ A lightweight Python CLI tool that checks multiple APIs concurrently using `asyn
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 pip install -r requirements.txt
-$env:PYTHONPATH="src"
 python -m monitor.main
+python -m monitor.main --interval 30
+python -m monitor.main --summary
